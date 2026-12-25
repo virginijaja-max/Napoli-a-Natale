@@ -57,14 +57,62 @@
 .kitten-note[hidden]{display:none}
 .kitten-status{display:inline-flex;align-items:center;gap:7px;background:#f5c45a14;border:1px solid #f5c45a66;color:#f5c45a;font-size:clamp(11px,2.4vw,14px);font-weight:850;letter-spacing:.04em;border-radius:20px;padding:7px 12px}
 .kitten-note p{color:#fff9e8d9;font-size:clamp(13px,2.6vw,16px);line-height:1.35;margin:0}
+
+/* A tiny, original animated kitten greets Riccardo before the video. */
+.kitten-note{grid-template-columns:104px minmax(0,1fr);align-items:center;justify-items:center;gap:12px}
+.kitten-copy{display:grid;justify-items:start;text-align:left;gap:6px;min-width:0}
+.kitten-art{width:102px;height:91px;overflow:visible;filter:drop-shadow(0 5px 9px #0005);animation:kittenHop 3s ease-in-out infinite}
+.kitten-tail{transform-origin:113px 94px;animation:kittenWag 1.4s ease-in-out infinite alternate}
+.kitten-paw{transform-origin:44px 92px;animation:kittenWave 2.4s ease-in-out infinite}
+.kitten-eyes{transform-origin:80px 55px;animation:kittenBlink 4.5s ease-in-out infinite}
+.kitten-star{transform-origin:136px 27px;animation:kittenSparkle 2s .3s ease-in-out infinite}
+@keyframes kittenHop{0%,62%,100%{transform:translateY(0)}74%{transform:translateY(-5px) rotate(-2deg)}85%{transform:translateY(0)}92%{transform:translateY(-2px)}}
+@keyframes kittenWag{0%{transform:rotate(-8deg)}100%{transform:rotate(15deg)}}
+@keyframes kittenWave{0%,28%,100%{transform:rotate(0)}35%,55%{transform:rotate(-20deg)}45%,65%{transform:rotate(8deg)}}
+@keyframes kittenBlink{0%,41%,45%,71%,75%,100%{transform:scaleY(1)}43%,73%{transform:scaleY(.08)}}
+@keyframes kittenSparkle{0%,100%{transform:scale(.75);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+@media(max-width:600px){.kitten-note{grid-template-columns:76px minmax(0,1fr);gap:7px;margin-bottom:15px}.kitten-art{width:76px;height:68px}.kitten-status{padding:6px 9px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.kitten-art,.kitten-tail,.kitten-paw,.kitten-eyes,.kitten-star{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <h1>Una sorpresa per <span>Riccardo!</span></h1>
 <div class="kitten-note" id="kitten-note">
-  <div class="kitten-status">🐾 Missione gattino: ricerca ancora in corso...</div>
-  <p>Nel frattempo, abbiamo sbloccato un’altra avventura!</p>
+  <svg class="kitten-art" viewBox="0 0 160 135" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <g class="kitten-star" fill="#f5c45a"><path d="M136 17l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="149" cy="12" r="2"/></g>
+    <ellipse cx="79" cy="125" rx="45" ry="5" fill="#000" opacity=".23"/>
+    <g class="kitten-tail" stroke-linecap="round" fill="none">
+      <path d="M108 99c28 4 41-11 38-31-1-8-7-13-13-11" stroke="#57321e" stroke-width="15"/>
+      <path d="M108 99c28 4 41-11 38-31-1-8-7-13-13-11" stroke="#e9a658" stroke-width="10"/>
+      <path d="M142 78l6 1M138 62l5-3" stroke="#ac6936" stroke-width="3"/>
+    </g>
+    <ellipse cx="79" cy="95" rx="37" ry="31" fill="#e9a658" stroke="#57321e" stroke-width="3"/>
+    <path d="M66 79q13-8 26 1l8 25q-23 23-45 0z" fill="#ffead0"/>
+    <ellipse cx="54" cy="117" rx="18" ry="9" fill="#f6c888" stroke="#57321e" stroke-width="2.5"/>
+    <ellipse cx="105" cy="117" rx="18" ry="9" fill="#f6c888" stroke="#57321e" stroke-width="2.5"/>
+    <g class="kitten-paw">
+      <path d="M52 96q-15 3-23-8L18 76q-3-8 4-12 8-4 13 3l12 12 9 2z" fill="#f6c888" stroke="#57321e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M23 70l3 5M29 67l3 5" stroke="#9e613b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M48 43L36 10q-1-4 4-2l28 22q12-4 23 0l28-22q5-2 4 3l-11 32q10 14 8 26-4 25-40 25T40 69q-2-12 8-26z" fill="#f5c27e" stroke="#57321e" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M45 18l7 21 11-8zM116 18l-7 21-11-8z" fill="#eea3a0"/>
+    <path d="M70 31l4 15M80 29v15M90 31l-4 15" stroke="#ac6936" stroke-width="4" stroke-linecap="round"/>
+    <path d="M45 52l12 5M43 63l12 2M115 52l-12 5M117 63l-12 2" stroke="#ac6936" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="64" cy="72" rx="15" ry="13" fill="#ffeacd"/><ellipse cx="95" cy="72" rx="15" ry="13" fill="#ffeacd"/>
+    <g class="kitten-eyes" fill="#30231e">
+      <ellipse cx="65" cy="57" rx="5.2" ry="7"/><ellipse cx="95" cy="57" rx="5.2" ry="7"/>
+      <circle cx="66.7" cy="54.7" r="1.8" fill="#fff"/><circle cx="96.7" cy="54.7" r="1.8" fill="#fff"/>
+    </g>
+    <path d="M75 68q5-3 10 0l-5 5z" fill="#c46d72"/>
+    <path d="M80 73v3q-5 6-10 1M80 76q5 6 10 1" fill="none" stroke="#57321e" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="54" cy="68" r="3" fill="#ed9591" opacity=".8"/><circle cx="106" cy="68" r="3" fill="#ed9591" opacity=".8"/>
+    <path d="M57 71l-22-3M57 76l-20 4M103 71l22-3M103 76l20 4" stroke="#57321e" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <div class="kitten-copy">
+    <div class="kitten-status">🐾 Missione gattino: ricerca ancora in corso...</div>
+    <p>Nel frattempo, abbiamo sbloccato un’altra avventura!</p>
+  </div>
 </div>
 
 <div class="player">
