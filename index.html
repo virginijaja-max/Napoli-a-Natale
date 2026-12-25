@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131a">
+<meta name="description" content="Una sorpresa speciale di Natale per Riccardo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Una sorpresa per Riccardo!">
+<meta property="og:description" content="Il tuo regalo non entra in un pacco. Apri la sorpresa!">
+<meta property="og:image" content="copertina.jpg">
+<title>Una sorpresa per Riccardo!</title>
+<style>
+*{box-sizing:border-box}html{background:#08131a;color:#fff9e8}body{min-height:100dvh;margin:0;font:500 16px system-ui,sans-serif;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 25%,#213543 0%,#08131a 64%)}main{width:min(100%,1000px);text-align:center;animation:arrive .65s ease-out both}h1{font-size:clamp(24px,5vw,46px);margin:0 0 20px;letter-spacing:-.03em;font-weight:780}h1 span{color:#f5c45a}.player{position:relative;overflow:hidden;border-radius:20px;box-shadow:0 20px 70px #0007;border:1px solid #ffffff24;background:#08131a;aspect-ratio:16/9}video{display:block;width:100%;height:100%;object-fit:contain}button{position:absolute;inset:0;display:grid;place-items:center;border:0;background:#0002;color:white;cursor:pointer;font:inherit;width:100%;transition:background .2s}button:hover{background:#0005}button:focus-visible{outline:3px solid #f5c45a;outline-offset:-4px}button[hidden]{display:none}.play{display:grid;place-items:center;width:clamp(56px,12vw,90px);height:clamp(56px,12vw,90px);border-radius:50%;background:#f5c45a;color:#08131a;box-shadow:0 0 30px #f5c45a55;transition:transform .2s}.play:after{content:"";border-left:calc(18px + .4vw) solid #08131a;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}button:hover .play{transform:scale(1.06)}p{color:#f5c45a;margin:15px 0 0;font-size:14px} @keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:600px){body{padding:14px}.player{border-radius:12px}h1{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Una sorpresa per <span>Riccardo!</span></h1>
+<div class="player">
+<video id="film" controls playsinline preload="metadata" poster="copertina.jpg" src="Missione_Napoli_Buon_Natale_Riccardo.mp4">Il tuo browser non supporta il video.</video>
+<button type="button" id="start" aria-label="Avvia la sorpresa"><span class="play" aria-hidden="true"></span></button>
+</div>
+<p id="hint">Tocca play per scoprire il regalo.</p>
+</main>
+<script>
+const film=document.getElementById('film'), start=document.getElementById('start'), hint=document.getElementById('hint');
+start.addEventListener('click',()=>{start.hidden=true;film.play().catch(()=>{start.hidden=false});});
+film.addEventListener('play',()=>{start.hidden=true;hint.textContent='Buon Natale, Riccardo!';});
+film.addEventListener('ended',()=>{hint.textContent='Buon Natale, Riccardo!';});
+</script>
+</body>
+</html>
