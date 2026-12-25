@@ -37,6 +37,14 @@
 @keyframes rain{to{transform:translate(var(--drift),700px) rotate(620deg);opacity:.2}}
 @media(max-width:600px){.player.bonus-active{aspect-ratio:auto;min-height:355px}.bonus-panel{padding:3px}.bonus-copy{margin-bottom:13px}.bonus-amount{margin:10px 0}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}.bonus-symbol,.bonus-amount{animation:none}}
+
+/* One new optional tasting experience, before the existing money bonus. */
+.chocolate-panel .bonus-symbol{font-size:clamp(43px,10vw,76px);margin-top:5px}
+.chocolate-panel .bonus-heading{font-size:clamp(24px,5vw,47px);color:#fff3dc;margin:3px 0 7px}
+.chocolate-panel .chocolate-name{display:block;color:#ffca81;font-size:clamp(16px,3vw,26px);font-weight:850;margin:0 0 8px;letter-spacing:-.02em}
+.chocolate-panel .bonus-copy{max-width:530px;margin-bottom:16px}
+.bonus.chocolate-mode{background:radial-gradient(ellipse at 50% 30%,#694129,#34241e 56%,#17151a 100%)}
+@media(max-width:600px){.player.bonus-active{min-height:380px}.chocolate-panel .bonus-heading{font-size:27px}.chocolate-panel .bonus-copy{max-width:300px}}
 </style>
 </head>
 <body>
@@ -48,7 +56,16 @@
 
 <section class="bonus" id="bonus" aria-label="Bonus segreto di Natale" hidden>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <div class="bonus-panel" id="locked">
+
+  <div class="bonus-panel chocolate-panel" id="chocolate" hidden>
+    <span class="bonus-tag">★ Una nuova esperienza</span>
+    <div class="bonus-symbol" aria-hidden="true">🍫 ⚙️</div>
+    <div class="bonus-heading">La fabbrica di cioccolato Gay-Odin</div>
+    <div class="chocolate-name">Cioccolato Foresta e macchinari d’epoca</div>
+    <p class="bonus-copy">Assaggiamo il celebre cioccolato Foresta a sfoglie e scopriamo il piccolo museo con i macchinari d’epoca della fabbrica. Se ti va, facciamo una tappa!</p>
+    <button type="button" id="continue-bonus">E non è finita…</button>
+  </div>
+  <div class="bonus-panel" id="locked" hidden>
     <span class="bonus-tag">★ Missione completata</span>
     <div class="bonus-symbol" aria-hidden="true">🎁</div>
     <div class="bonus-heading">C'è ancora una sorpresa!</div>
@@ -79,6 +96,7 @@ start.addEventListener('click',()=>{start.hidden=true;film.play().catch(()=>{sta
 film.addEventListener('play',()=>{start.hidden=true;hint.textContent='Buon Natale, Riccardo!';});
 
 const player=document.querySelector('.player'), bonus=document.getElementById('bonus'), locked=document.getElementById('locked'), prize=document.getElementById('prize');
+const chocolate=document.getElementById('chocolate'), continueBonus=document.getElementById('continue-bonus');
 const unlock=document.getElementById('unlock'), replay=document.getElementById('replay'), confetti=document.getElementById('confetti');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function celebrate(){
@@ -102,14 +120,23 @@ function showBonus(){
   if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
   if(film.webkitDisplayingFullscreen && film.webkitExitFullscreen) try{film.webkitExitFullscreen()}catch(e){}
   player.classList.add('bonus-active');
-  locked.hidden=false;
+  chocolate.hidden=false;
+  locked.hidden=true;
   prize.hidden=true;
+  bonus.classList.add('chocolate-mode');
   bonus.hidden=false;
   film.controls=false;
-  hint.textContent='Una sorpresa in più ti aspetta!';
-  unlock.focus({preventScroll:true});
+  hint.textContent='Una piccola sorpresa da assaggiare insieme.';
+  continueBonus.focus({preventScroll:true});
 }
 film.addEventListener('ended',showBonus);
+continueBonus.addEventListener('click',()=>{
+  chocolate.hidden=true;
+  locked.hidden=false;
+  bonus.classList.remove('chocolate-mode');
+  hint.textContent='Una sorpresa in più ti aspetta!';
+  unlock.focus({preventScroll:true});
+});
 unlock.addEventListener('click',()=>{
   locked.hidden=true;
   prize.hidden=false;
